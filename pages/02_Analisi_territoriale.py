@@ -1,8 +1,9 @@
 from pathlib import Path
 
-import pandas as pd
 import plotly.express as px
 import streamlit as st
+
+from utils import carica_clienti, formatta_euro, recupera_nomi_segmenti
 
 # Analisi delle localita in cui opera IstraOps
 
@@ -10,14 +11,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 FILE_DATI = BASE_DIR / "risultati" / "clienti_con_cluster.csv"
 
 
-@st.cache_data
-def carica_clienti():
-    return pd.read_csv(FILE_DATI, encoding="utf-8-sig")
+clienti = carica_clienti(FILE_DATI)
 
-
-clienti = carica_clienti()
-
-st.title("Analisi territoriale")
+st.title("Analisi territoriale", anchor=False)
 st.write(
     "Confronto dei comportamenti della clientela nelle "
     "cinque località istriane servite da IstraOps."
@@ -47,7 +43,7 @@ riepilogo = dati.groupby("zona", as_index=False).agg(
 
 riepilogo = riepilogo.sort_values("fatturato", ascending=False)
 
-st.subheader("Fatturato per località")
+st.subheader("Fatturato per località", anchor=False)
 
 fig_fatturato = px.bar(
     riepilogo,
@@ -57,14 +53,18 @@ fig_fatturato = px.bar(
     labels={"zona": "Località", "fatturato": "Fatturato simulato (€)"},
 )
 
-st.plotly_chart(fig_fatturato, width="stretch")
+st.plotly_chart(
+    fig_fatturato,
+    width="stretch",
+    config={"scrollZoom": False},
+)
 
 
 # Composizione della clientela
 
-st.subheader("Distribuzione dei segmenti")
+st.subheader("Distribuzione dei segmenti", anchor=False)
 
-nomi_segmenti = clienti.set_index("cluster")["segmento"].to_dict()
+nomi_segmenti = recupera_nomi_segmenti(clienti)
 
 segmenti = dati.groupby(["zona", "cluster"]).size().reset_index(name="clienti")
 
@@ -90,14 +90,33 @@ fig_segmenti = px.bar(
 
 fig_segmenti.update_layout(yaxis_range=[0, 100])
 
-st.plotly_chart(fig_segmenti, width="stretch")
-
+st.plotly_chart(
+    fig_segmenti,
+    width="stretch",
+    config={"scrollZoom": False},
+)
 
 # Riepilogo dei dati
 
-st.subheader("Riepilogo per località")
+st.subheader("Riepilogo per località", anchor=False)
 
-st.dataframe(riepilogo, hide_index=True, width="stretch")
+st.dataframe(
+    riepilogo.rename(
+        columns={
+            "zona": "Località",
+            "clienti": "Clienti",
+            "richieste": "Richieste",
+            "fatturato": "Fatturato",
+        }
+    ).style.format(
+        {
+            "Fatturato": formatta_euro,
+            "Richieste": lambda x: f"{x:,}".replace(",", "."),
+        }
+    ),
+    hide_index=True,
+    width="stretch",
+)
 
 st.caption(
     "Elaborazione basata su dati sintetici. "

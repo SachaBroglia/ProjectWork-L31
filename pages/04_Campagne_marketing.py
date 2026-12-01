@@ -1,23 +1,19 @@
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
+
+from utils import carica_clienti, formatta_euro, recupera_nomi_segmenti
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FILE_CLIENTI = BASE_DIR / "risultati" / "clienti_con_cluster.csv"
 
 
-@st.cache_data
-def carica_clienti():
-    return pd.read_csv(FILE_CLIENTI, encoding="utf-8-sig")
+clienti = carica_clienti(FILE_CLIENTI)
+
+nomi_segmenti = recupera_nomi_segmenti(clienti)
 
 
-clienti = carica_clienti()
-
-nomi_segmenti = clienti.set_index("cluster")["segmento"].to_dict()
-
-
-st.title("Campagne marketing")
+st.title("Campagne marketing", anchor=False)
 
 st.write(
     "Seleziona un cliente per visualizzare il suo profilo "
@@ -47,7 +43,7 @@ cliente = clienti.loc[clienti["id_cliente"] == id_selezionato].iloc[0]
 
 # Informazioni del cliente
 
-st.subheader("Profilo cliente")
+st.subheader("Profilo cliente", anchor=False)
 
 cluster = int(cliente["cluster"])
 segmento = nomi_segmenti.get(cluster, f"Cluster {cluster}")
@@ -66,7 +62,7 @@ st.write(f"**Segmento:** {segmento}")
 c1, c2, c3 = st.columns(3)
 
 c1.metric("Richieste negli ultimi 6 mesi", richieste)
-c2.metric("Spesa media", f"{spesa:.2f} €")
+c2.metric("Spesa media", formatta_euro(spesa))
 c3.metric("Giorni dall'ultima richiesta", giorni)
 
 st.divider()
@@ -160,7 +156,7 @@ else:
 
 # Risultato dell'analisi commerciale
 
-st.subheader("Campagna consigliata")
+st.subheader("Campagna consigliata", anchor=False)
 
 st.success(campagna)
 
@@ -182,7 +178,7 @@ if segmento == "Clienti a bassa attività recente":
 
 st.divider()
 
-st.subheader("Messaggio commerciale")
+st.subheader("Messaggio commerciale", anchor=False)
 
 st.write(
     "Bozza personalizzata in base al segmento, alla località e al servizio preferito."

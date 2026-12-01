@@ -7,6 +7,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from utils import carica_clienti, formatta_euro, recupera_nomi_segmenti
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 FILE_CLIENTI = BASE_DIR / "risultati" / "clienti_con_cluster.csv"
 
@@ -15,21 +17,15 @@ st.set_page_config(
     page_title="IstraOps | Analisi clienti", page_icon="📊", layout="wide"
 )
 
-
-@st.cache_data
-def carica_clienti():
-    return pd.read_csv(FILE_CLIENTI, encoding="utf-8-sig")
-
-
-clienti = carica_clienti()
+clienti = carica_clienti(FILE_CLIENTI)
 
 clienti["data_iscrizione"] = pd.to_datetime(clienti["data_iscrizione"], errors="coerce")
 
 
 # Intestazione
 
-st.title("IstraOps")
-st.subheader("Analisi e segmentazione della clientela")
+st.title("IstraOps", anchor=False)
+st.subheader("Analisi e segmentazione della clientela", anchor=False)
 
 st.caption(
     "Piattaforma di servizi per strutture turistiche in Istria "
@@ -138,11 +134,9 @@ col1.metric("Clienti", numero_clienti)
 
 col2.metric("Richieste", f"{int(numero_richieste):,}".replace(",", "."))
 
-fatturato_formattato = (
-    f"{fatturato:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-)
+fatturato_formattato = formatta_euro(fatturato)
 
-col3.metric("Fatturato", f"{fatturato_formattato} €")
+col3.metric("Fatturato", fatturato_formattato)
 
 
 col4.metric("Segmenti presenti", segmenti)
@@ -152,19 +146,32 @@ col4.metric("Segmenti presenti", segmenti)
 
 st.divider()
 
-st.subheader("Distribuzione della clientela")
+st.subheader("Distribuzione della clientela", anchor=False)
 
 st.write("Numero di clienti appartenenti ai segmenti individuati attraverso K-Means.")
 
 distribuzione = dati_filtrati.groupby("cluster").size().rename("Clienti")
 
-st.bar_chart(distribuzione)
+grafico_distribuzione = px.bar(
+    distribuzione.reset_index(),
+    x="cluster",
+    y="Clienti",
+    labels={"cluster": "Cluster", "Clienti": "Numero di clienti"},
+)
+
+grafico_distribuzione.update_xaxes(type="category")
+
+st.plotly_chart(
+    grafico_distribuzione,
+    width="stretch",
+    config={"scrollZoom": False},
+)
 
 
 # Analisi visiva dei segmenti
 
 st.divider()
-st.subheader("Analisi dei segmenti")
+st.subheader("Analisi dei segmenti", anchor=False)
 
 st.write(
     "Confronto tra frequenza delle richieste e spesa media "
@@ -172,7 +179,7 @@ st.write(
 )
 
 # Nomi assegnati ai cluster in base ai risultati dell'analisi
-nomi_segmenti = clienti.set_index("cluster")["segmento"].to_dict()
+nomi_segmenti = recupera_nomi_segmenti(clienti)
 
 dati_grafico = dati_filtrati.copy()
 
@@ -196,7 +203,7 @@ grafico = px.scatter(
 
 grafico.update_layout(height=500, legend_title_text="Segmenti IstraOps")
 
-st.plotly_chart(grafico, width="stretch")
+st.plotly_chart(grafico, width="stretch", config={"scrollZoom": False})
 
 st.caption(
     "Il grafico mostra due delle tre variabili utilizzate "
@@ -208,7 +215,7 @@ st.caption(
 # Valutazione del modello K-Means
 
 st.divider()
-st.subheader("Valutazione del modello")
+st.subheader("Valutazione del modello", anchor=False)
 
 st.write(
     "Prima di scegliere il numero di segmenti, "
@@ -234,7 +241,11 @@ grafico_valutazione = px.bar(
 
 grafico_valutazione.update_traces(texttemplate="%{text:.4f}", textposition="outside")
 
-st.plotly_chart(grafico_valutazione, width="stretch")
+st.plotly_chart(
+    grafico_valutazione,
+    width="stretch",
+    config={"scrollZoom": False},
+)
 
 # Confronto dell'inerzia (metodo del gomito)
 grafico_inerzia = px.line(
@@ -255,7 +266,11 @@ grafico_inerzia.update_traces(
     textposition="top center",
 )
 
-st.plotly_chart(grafico_inerzia, width="stretch")
+st.plotly_chart(
+    grafico_inerzia,
+    width="stretch",
+    config={"scrollZoom": False},
+)
 st.caption(
     "L'inerzia diminuisce all'aumentare del numero di cluster, "
     "ma non emerge un punto di gomito netto. "
@@ -281,7 +296,7 @@ st.caption(
 # Profili dei segmenti
 
 st.divider()
-st.subheader("Profili dei segmenti")
+st.subheader("Profili dei segmenti", anchor=False)
 
 st.write(
     "Riepilogo delle caratteristiche dei tre gruppi individuati dal modello K-Means."
@@ -327,7 +342,7 @@ st.caption(
 
 # Consultazione dei dati
 
-st.subheader("Dettaglio clienti")
+st.subheader("Dettaglio clienti", anchor=False)
 
 st.write(
     "Seleziona un cliente nella tabella per visualizzare la sua campagna marketing."

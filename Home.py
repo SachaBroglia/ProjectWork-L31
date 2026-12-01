@@ -1,7 +1,8 @@
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
+
+from utils import carica_clienti, formatta_euro
 
 # IstrApp Analytics - Pagina iniziale
 
@@ -11,12 +12,7 @@ FILE_CLIENTI = BASE_DIR / "risultati" / "clienti_con_cluster.csv"
 st.set_page_config(page_title="IstrApp Analytics", page_icon="📊", layout="wide")
 
 
-@st.cache_data
-def carica_dati():
-    return pd.read_csv(FILE_CLIENTI, encoding="utf-8-sig")
-
-
-clienti = carica_dati()
+clienti = carica_clienti(FILE_CLIENTI)
 
 st.title("IstrApp Analytics", anchor=False)
 st.subheader("Analisi intelligente della clientela turistica", anchor=False)
@@ -35,15 +31,13 @@ totale_clienti = len(clienti)
 totale_richieste = int(clienti["richieste_ultimi_6_mesi"].sum())
 fatturato = clienti["spesa_totale_euro"].sum()
 
-fatturato_formattato = (
-    f"{fatturato:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-)
+fatturato_formattato = formatta_euro(fatturato)
 
 c1, c2, c3 = st.columns(3)
 
 c1.metric("Clienti analizzati", totale_clienti)
 c2.metric("Richieste registrate", f"{totale_richieste:,}".replace(",", "."))
-c3.metric("Fatturato simulato", f"{fatturato_formattato} €")
+c3.metric("Fatturato simulato", fatturato_formattato)
 
 st.divider()
 

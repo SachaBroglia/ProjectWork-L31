@@ -5,15 +5,12 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from utils import carica_clienti, formatta_euro
+
 # Percorsi dei dati e del modello
 BASE_DIR = Path(__file__).resolve().parent.parent
 FILE_CLIENTI = BASE_DIR / "risultati" / "clienti_con_cluster.csv"
 FILE_MODELLO = BASE_DIR / "modello" / "modello_istraops.joblib"
-
-
-@st.cache_data
-def carica_clienti():
-    return pd.read_csv(FILE_CLIENTI, encoding="utf-8-sig")
 
 
 @st.cache_resource
@@ -21,7 +18,7 @@ def carica_modello():
     return joblib.load(FILE_MODELLO)
 
 
-clienti = carica_clienti()
+clienti = carica_clienti(FILE_CLIENTI)
 dati_modello = carica_modello()
 
 # Registro temporaneo dei clienti analizzati
@@ -50,7 +47,7 @@ strategie = {
 }
 
 
-st.title("Gestione nuovi clienti")
+st.title("Gestione nuovi clienti", anchor=False)
 
 st.write(
     "Inserisci le caratteristiche di un cliente con uno storico "
@@ -64,7 +61,7 @@ st.divider()
 # Inserimento dei dati
 # Scelta della modalità di inserimento
 
-st.subheader("Dati del cliente")
+st.subheader("Dati del cliente", anchor=False)
 
 modalita = st.radio(
     "Come vuoi inserire i dati?",
@@ -260,7 +257,7 @@ if analizza:
 
     m1.metric("Richieste medie", f"{profilo['richieste_ultimi_6_mesi'].mean():.1f}")
 
-    m2.metric("Spesa media", f"{profilo['spesa_media_euro'].mean():.2f} €")
+    m2.metric("Spesa media", formatta_euro(profilo["spesa_media_euro"].mean()))
 
     m3.metric(
         "Giorni dall'ultima richiesta",
@@ -308,7 +305,7 @@ if analizza:
         },
         hovertemplate=(
             f"Richieste: {richieste}<br>"
-            f"Spesa media: {spesa:.2f} €<br>"
+            f"Spesa media: {formatta_euro(spesa)}<br>"
             f"Giorni ultima richiesta: {giorni}<br>"
             f"Segmento: {segmento}"
             "<extra></extra>"
@@ -317,7 +314,11 @@ if analizza:
 
     grafico.update_layout(height=500, legend_title_text="Segmenti IstraOps")
 
-    st.plotly_chart(grafico, width="stretch")
+    st.plotly_chart(
+        grafico,
+        width="stretch",
+        config={"scrollZoom": False},
+    )
 
     st.caption(
         "Il grafico mostra frequenza e spesa media. "
@@ -335,7 +336,7 @@ if analizza:
 # Registro temporaneo dei nuovi clienti
 
 st.divider()
-st.subheader("Registro nuovi clienti")
+st.subheader("Registro nuovi clienti", anchor=False)
 
 st.write(
     "In questa sezione puoi registrare temporaneamente "
