@@ -4,9 +4,8 @@
 from pathlib import Path
 
 import pandas as pd
-import streamlit as st
 import plotly.express as px
-
+import streamlit as st
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FILE_CLIENTI = BASE_DIR / "risultati" / "clienti_con_cluster.csv"
@@ -173,11 +172,7 @@ st.write(
 )
 
 # Nomi assegnati ai cluster in base ai risultati dell'analisi
-nomi_segmenti = {
-    0: "Clienti operativi frequenti",
-    1: "Clienti a spesa media elevata",
-    2: "Clienti a bassa attività recente",
-}
+nomi_segmenti = clienti.set_index("cluster")["segmento"].to_dict()
 
 dati_grafico = dati_filtrati.copy()
 

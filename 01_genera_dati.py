@@ -9,7 +9,6 @@ import random
 from datetime import date, timedelta
 from pathlib import Path
 
-
 # ------------------------------------------
 # 1. CONFIGURAZIONE GENERALE
 # ------------------------------------------

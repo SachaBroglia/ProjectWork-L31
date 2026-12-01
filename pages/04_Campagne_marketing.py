@@ -3,7 +3,6 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 FILE_CLIENTI = BASE_DIR / "risultati" / "clienti_con_cluster.csv"
 
@@ -15,11 +14,7 @@ def carica_clienti():
 
 clienti = carica_clienti()
 
-nomi_segmenti = {
-    0: "Clienti operativi frequenti",
-    1: "Clienti a spesa media elevata",
-    2: "Clienti a bassa attività recente",
-}
+nomi_segmenti = clienti.set_index("cluster")["segmento"].to_dict()
 
 
 st.title("Campagne marketing")
@@ -79,7 +74,7 @@ st.divider()
 
 # Strategie commerciali associate ai segmenti
 
-if cluster == 0:
+if segmento == "Clienti operativi frequenti":
     campagna = "Programma servizi ricorrenti"
 
     obiettivo = "Fidelizzare il cliente e semplificare la programmazione dei servizi."
@@ -103,7 +98,7 @@ if cluster == 0:
         f"Il team IstraOps"
     )
 
-elif cluster == 1:
+elif segmento == "Clienti a spesa media elevata":
     campagna = "Servizi premium su misura"
 
     obiettivo = (
@@ -130,7 +125,7 @@ elif cluster == 1:
         f"Il team IstraOps"
     )
 
-else:
+elif segmento == "Clienti a bassa attività recente":
     campagna = "Prepariamo insieme la prossima stagione"
 
     obiettivo = (
@@ -159,6 +154,9 @@ else:
         f"Il team IstraOps"
     )
 
+else:
+    st.info("Per questo segmento è necessaria un'analisi commerciale specifica.")
+    st.stop()
 
 # Risultato dell'analisi commerciale
 
@@ -172,7 +170,7 @@ st.write(f"**Proposta:** {proposta}")
 
 st.write(f"**Canale suggerito:** {canale}")
 
-if cluster == 2:
+if segmento == "Clienti a bassa attività recente":
     st.warning(
         "Un periodo prolungato senza richieste non indica "
         "necessariamente l'abbandono della piattaforma. "

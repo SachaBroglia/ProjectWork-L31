@@ -8,11 +8,9 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-
 from sklearn.cluster import KMeans
-from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import silhouette_score
-
+from sklearn.preprocessing import StandardScaler
 
 # --------------------------------------------------
 # 1. CONFIGURAZIONE
@@ -188,6 +186,32 @@ def crea_profili(df):
     return profili.round(2)
 
 
+def assegna_nomi_segmenti(df):
+    medie = df.groupby("cluster")[VARIABILI].mean()
+
+    premium = medie["spesa_media_euro"].idxmax()
+
+    rimanenti = medie.drop(premium)
+
+    inattivi = rimanenti["giorni_ultima_richiesta"].idxmax()
+
+    rimanenti = rimanenti.drop(inattivi)
+
+    frequenti = rimanenti["richieste_ultimi_6_mesi"].idxmax()
+
+    nomi = {
+        int(premium): "Clienti a spesa media elevata",
+        int(inattivi): "Clienti a bassa attività recente",
+        int(frequenti): "Clienti operativi frequenti",
+    }
+
+    for cluster in medie.index:
+        if cluster not in nomi:
+            nomi[int(cluster)] = f"Segmento da analizzare {cluster}"
+
+    return nomi
+
+
 # --------------------------------------------------
 # 6. SALVATAGGIO DEI RISULTATI
 # --------------------------------------------------
@@ -223,6 +247,7 @@ def salva_risultati(df, profili, valutazioni, scaler, modello):
             "modello": modello,
             "scaler": scaler,
             "variabili": VARIABILI,
+            "nomi_segmenti": df.set_index("cluster")["segmento"].to_dict(),
             "data_riferimento": "2026-10-31",
         },
         CARTELLA_MODELLO / "modello_istraops.joblib",
@@ -238,9 +263,9 @@ def salva_risultati(df, profili, valutazioni, scaler, modello):
 
 def main():
 
-    print("-------------------------------------")
+    print("------------------------------------")
     print("ISTRAOPS - ANALISI MACHINE LEARNING")
-    print("-------------------------------------")
+    print("------------------------------------")
 
     df = prepara_dati()
 
@@ -251,7 +276,13 @@ def main():
     # Assegna a ogni cliente il cluster individuato
     df["cluster"] = modello.labels_
 
+    nomi_segmenti = assegna_nomi_segmenti(df)
+
+    df["segmento"] = df["cluster"].map(nomi_segmenti)
+
     profili = crea_profili(df)
+
+    profili["segmento"] = profili["cluster"].map(nomi_segmenti)
 
     salva_risultati(df, profili, valutazioni, scaler, modello)
 

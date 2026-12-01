@@ -3,7 +3,6 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-
 # IstrApp Analytics - Pagina iniziale
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -19,8 +18,8 @@ def carica_dati():
 
 clienti = carica_dati()
 
-st.title("IstrApp Analytics")
-st.subheader("Analisi intelligente della clientela turistica")
+st.title("IstrApp Analytics", anchor=False)
+st.subheader("Analisi intelligente della clientela turistica", anchor=False)
 
 st.write(
     "Sistema di supporto alle decisioni commerciali sviluppato "
@@ -30,7 +29,7 @@ st.write(
 
 st.divider()
 
-st.header("Panoramica aziendale")
+st.header("Panoramica aziendale", anchor=False)
 
 totale_clienti = len(clienti)
 totale_richieste = int(clienti["richieste_ultimi_6_mesi"].sum())
@@ -48,7 +47,7 @@ c3.metric("Fatturato simulato", f"{fatturato_formattato} €")
 
 st.divider()
 
-st.header("Esplora il progetto")
+st.header("Esplora il progetto", anchor=False)
 
 st.write(
     "L'applicazione utilizza l'algoritmo K-Means per individuare "

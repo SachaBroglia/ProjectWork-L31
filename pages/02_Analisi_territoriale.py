@@ -4,7 +4,6 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-
 # Analisi delle localita in cui opera IstraOps
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -65,11 +64,7 @@ st.plotly_chart(fig_fatturato, width="stretch")
 
 st.subheader("Distribuzione dei segmenti")
 
-nomi_segmenti = {
-    0: "Clienti operativi frequenti",
-    1: "Clienti a spesa media elevata",
-    2: "Clienti a bassa attività recente",
-}
+nomi_segmenti = clienti.set_index("cluster")["segmento"].to_dict()
 
 segmenti = dati.groupby(["zona", "cluster"]).size().reset_index(name="clienti")
 

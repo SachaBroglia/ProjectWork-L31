@@ -5,7 +5,6 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-
 # Percorsi dei dati e del modello
 BASE_DIR = Path(__file__).resolve().parent.parent
 FILE_CLIENTI = BASE_DIR / "risultati" / "clienti_con_cluster.csv"
@@ -33,19 +32,17 @@ if "registro_prova" not in st.session_state:
 if "cliente_pronto" not in st.session_state:
     st.session_state["cliente_pronto"] = None
 
-nomi_segmenti = {
-    0: "Clienti operativi frequenti",
-    1: "Clienti a spesa media elevata",
-    2: "Clienti a bassa attività recente",
-}
+nomi_segmenti = dati_modello["nomi_segmenti"]
 
 strategie = {
-    0: (
+    "Clienti operativi frequenti": (
         "Valutare pacchetti di servizi ricorrenti, "
         "come pulizie e gestione degli appartamenti."
     ),
-    1: ("Proporre servizi premium o pacchetti personalizzati per strutture ricettive."),
-    2: (
+    "Clienti a spesa media elevata": (
+        "Proporre servizi premium o pacchetti personalizzati per strutture ricettive."
+    ),
+    "Clienti a bassa attività recente": (
         "Verificare se la riduzione delle richieste "
         "dipende dalla stagionalità turistica, "
         "prima di proporre offerte di riattivazione."
@@ -272,7 +269,7 @@ if analizza:
 
     # Indicazione commerciale per il segmento
     st.subheader("Opportunità commerciale")
-    st.write(strategie.get(cluster, "Segmento da approfondire."))
+    st.write(strategie.get(segmento, "Segmento da approfondire."))
 
     # Confronto grafico con i clienti esistenti
     st.subheader("Posizionamento del cliente")
