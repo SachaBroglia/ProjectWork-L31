@@ -42,6 +42,7 @@ L'analisi utilizza tre variabili:
 Le variabili vengono standardizzate prima dell'applicazione dell'algoritmo.
 
 Sono state confrontate tre configurazioni, con 3, 4 e 5 cluster, utilizzando l'indice di silhouette e l'inerzia.
+Nella dashboard vengono rappresentati graficamente sia l'indice di silhouette sia l'andamento dell'inerzia attraverso il metodo del gomito. Poiché il confronto non evidenzia un punto di gomito netto, la scelta della configurazione si basa principalmente sull'indice di silhouette.
 
 ## Risultati
 
@@ -51,9 +52,13 @@ La configurazione selezionata prevede tre segmenti:
 - Clienti a spesa media elevata: 78 clienti.
 - Clienti a bassa attività recente: 139 clienti.
 
-Il valore di silhouette ottenuto è 0,3503.
+La configurazione con tre cluster ha ottenuto il valore di silhouette più alto (0,3503), anche se la differenza rispetto alla configurazione con quattro cluster (0,3483) è minima. Dal punto di vista aziendale, la suddivisione in tre gruppi risulta più semplice da interpretare e permette di definire strategie commerciali differenziate.
 
-I gruppi vengono interpretati considerando frequenza di utilizzo, spesa e attività recente.
+Il valore di silhouette ottenuto indica comunque che i gruppi non sono nettamente separati e che alcuni clienti possono presentare caratteristiche simili a quelle di altri segmenti.
+
+I gruppi vengono interpretati considerando la frequenza di utilizzo, la spesa media e l'attività recente.
+
+I nomi dei segmenti vengono assegnati automaticamente sulla base delle caratteristiche medie dei gruppi, senza dipendere dalla numerazione restituita da K-Means. Questo permette di mantenere coerenti le strategie e le campagne commerciali anche nel caso in cui l'algoritmo restituisca una diversa numerazione dei cluster.
 
 ## Dashboard
 
@@ -99,6 +104,8 @@ La dashboard viene aperta nel browser attraverso il server locale di Streamlit.
 ## Limiti dell'analisi
 
 Il prototipo utilizza dati simulati, pertanto i risultati non rappresentano comportamenti effettivamente osservati nel mercato turistico istriano.
+
+Un ulteriore limite riguarda le modalità di generazione del dataset. La spesa dei clienti è influenzata dalla categoria di servizio, poiché alcuni servizi, come la manutenzione, prevedono importi medi più elevati. Di conseguenza, le caratteristiche dei segmenti individuati possono dipendere in parte dalle regole utilizzate per simulare i dati.
 
 Il modello considera la data dell'ultima richiesta, ma non dispone dello storico completo delle prenotazioni. Non è quindi possibile misurare direttamente la stagionalità mensile dei servizi.
 

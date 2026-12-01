@@ -236,6 +236,33 @@ grafico_valutazione.update_traces(texttemplate="%{text:.4f}", textposition="outs
 
 st.plotly_chart(grafico_valutazione, width="stretch")
 
+# Confronto dell'inerzia (metodo del gomito)
+grafico_inerzia = px.line(
+    valutazione.sort_values("numero_cluster"),
+    x="configurazione",
+    y="inerzia",
+    markers=True,
+    text="inerzia",
+    title="Metodo del gomito (Elbow Method)",
+    labels={
+        "configurazione": "Numero di cluster",
+        "inerzia": "Inerzia",
+    },
+)
+
+grafico_inerzia.update_traces(
+    texttemplate="%{text:.2f}",
+    textposition="top center",
+)
+
+st.plotly_chart(grafico_inerzia, width="stretch")
+st.caption(
+    "L'inerzia diminuisce all'aumentare del numero di cluster, "
+    "ma non emerge un punto di gomito netto. "
+    "Per questo motivo la scelta della configurazione "
+    "si basa principalmente sull'indice di silhouette."
+)
+
 # Individuo la configurazione con il valore più alto
 migliore = valutazione.loc[valutazione["silhouette"].idxmax()]
 
