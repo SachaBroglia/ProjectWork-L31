@@ -12,7 +12,12 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
-from config import DATA_RIFERIMENTO
+from config import (
+    DATA_RIFERIMENTO,
+    SEGMENTO_BASSA_ATTIVITA,
+    SEGMENTO_FREQUENTI,
+    SEGMENTO_SPESA_ELEVATA,
+)
 
 # --------------------------------------------------
 # 1. CONFIGURAZIONE
@@ -202,9 +207,9 @@ def assegna_nomi_segmenti(df):
     frequenti = rimanenti["richieste_ultimi_6_mesi"].idxmax()
 
     nomi = {
-        int(premium): "Clienti a spesa media elevata",
-        int(inattivi): "Clienti a bassa attività recente",
-        int(frequenti): "Clienti operativi frequenti",
+        int(premium): SEGMENTO_SPESA_ELEVATA,
+        int(inattivi): SEGMENTO_BASSA_ATTIVITA,
+        int(frequenti): SEGMENTO_FREQUENTI,
     }
 
     for cluster in medie.index:

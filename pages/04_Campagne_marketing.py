@@ -2,6 +2,11 @@ from pathlib import Path
 
 import streamlit as st
 
+from config import (
+    SEGMENTO_BASSA_ATTIVITA,
+    SEGMENTO_FREQUENTI,
+    SEGMENTO_SPESA_ELEVATA,
+)
 from utils import carica_clienti, formatta_euro, recupera_nomi_segmenti
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -70,7 +75,7 @@ st.divider()
 
 # Strategie commerciali associate ai segmenti
 
-if segmento == "Clienti operativi frequenti":
+if segmento == SEGMENTO_FREQUENTI:
     campagna = "Programma servizi ricorrenti"
 
     obiettivo = "Fidelizzare il cliente e semplificare la programmazione dei servizi."
@@ -94,7 +99,7 @@ if segmento == "Clienti operativi frequenti":
         f"Il team IstraOps"
     )
 
-elif segmento == "Clienti a spesa media elevata":
+elif segmento == SEGMENTO_SPESA_ELEVATA:
     campagna = "Servizi premium su misura"
 
     obiettivo = (
@@ -121,7 +126,7 @@ elif segmento == "Clienti a spesa media elevata":
         f"Il team IstraOps"
     )
 
-elif segmento == "Clienti a bassa attività recente":
+elif segmento == SEGMENTO_BASSA_ATTIVITA:
     campagna = "Prepariamo insieme la prossima stagione"
 
     obiettivo = (
@@ -166,7 +171,7 @@ st.write(f"**Proposta:** {proposta}")
 
 st.write(f"**Canale suggerito:** {canale}")
 
-if segmento == "Clienti a bassa attività recente":
+if segmento == SEGMENTO_BASSA_ATTIVITA:
     st.warning(
         "Un periodo prolungato senza richieste non indica "
         "necessariamente l'abbandono della piattaforma. "

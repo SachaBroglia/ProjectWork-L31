@@ -7,6 +7,8 @@ Sistema di analisi e segmentazione della clientela sviluppato nell'ambito del Pr
 
 IstraOps è una startup simulata che offre servizi su richiesta ai proprietari di appartamenti turistici e piccole strutture ricettive dell'Istria.
 
+IstrApp Analytics è l'applicazione sviluppata per supportare IstraOps nell'analisi della propria clientela e nella definizione delle strategie commerciali.
+
 La piattaforma opera in cinque località: Rovigno, Pola, Parenzo, Umago e Novigrad.
 
 Il progetto nasce dall'esigenza di comprendere meglio i comportamenti della clientela e individuare gruppi di utenti ai quali proporre servizi e comunicazioni differenziati.
@@ -73,6 +75,25 @@ L'applicazione è sviluppata con Streamlit ed è organizzata in cinque pagine:
  Le campagne marketing sono elaborate attraverso regole commerciali definite nel programma. Il Machine Learning viene utilizzato per individuare il segmento del cliente, mentre la proposta commerciale viene adattata utilizzando le informazioni disponibili nel database.
 
 Le comunicazioni generate sono bozze e non vengono inviate automaticamente.
+
+## Organizzazione del codice
+
+Il progetto è suddiviso in diversi file, in modo da separare
+la generazione dei dati, l'analisi e la visualizzazione dei risultati.
+
+- `01_genera_dati.py`: generazione del dataset sintetico.
+- `02_analizza_cluster.py`: preparazione dei dati, clustering
+  e salvataggio dei risultati.
+- `03_verifica_bootstrap.py`: analisi di sensibilità della scelta
+  del numero di cluster mediante 100 ricampionamenti del dataset.
+- `Home.py`: pagina iniziale dell'applicazione.
+- `pages/`: pagine della dashboard Streamlit.
+- `utils.py`: funzioni comuni per il caricamento dei dati,
+  il recupero dei segmenti, la formattazione degli importi
+  e la validazione dei CSV.
+- `config.py`: data di riferimento e nomi dei segmenti.
+- `tests/`: test automatici delle principali funzioni.
+
 ## Avvio del progetto
 
 Dopo aver scaricato il repository e aperto un terminale nella cartella principale, installare le dipendenze:
@@ -101,10 +122,22 @@ python -m streamlit run Home.py
 
 La dashboard viene aperta nel browser attraverso il server locale di Streamlit.
 
+Per riprodurre l'analisi di sensibilità mediante bootstrap,
+eseguire facoltativamente:
+
+```bash
+python 03_verifica_bootstrap.py
+```
+
+Questa verifica non modifica il dataset originale,
+il modello salvato o i risultati della dashboard.
+
 ## Test e qualità del codice
 
 Per verificare il corretto funzionamento delle principali funzioni
-del progetto sono stati realizzati 16 test automatici con pytest.
+del progetto sono stati realizzati 19 test automatici con pytest.
+
+I test riguardano:
 
 I test riguardano:
 
@@ -112,6 +145,8 @@ I test riguardano:
 - Assegnazione dinamica dei nomi ai segmenti (1 test).
 - Gestione dei segmenti con 3, 4 e 5 cluster (3 test).
 - Lettura e validazione dei file CSV (8 test).
+- Coerenza dell'assegnazione dei segmenti utilizzando
+  differenti seed di K-Means (3 test).
 
 Per installare le dipendenze di sviluppo:
 
@@ -133,7 +168,7 @@ black --check .
 ruff check .
 ```
 
-Tutti i 16 test automatici sono stati superati.
+Tutti i 19 test automatici sono stati superati.
 
 ## Limiti dell'analisi
 
@@ -144,5 +179,13 @@ Un ulteriore limite riguarda le modalità di generazione del dataset. La spesa d
 Il modello considera la data dell'ultima richiesta, ma non dispone dello storico completo delle prenotazioni. Non è quindi possibile misurare direttamente la stagionalità mensile dei servizi.
 
 Il filtro temporale della dashboard riguarda la data di iscrizione dei clienti.
+
+Per approfondire la scelta del numero di cluster è stata effettuata un'analisi di sensibilità mediante bootstrap, utilizzando 100 ricampionamenti con reinserimento del dataset originale.
+
+La configurazione con tre cluster ha ottenuto l'indice di silhouette più elevato in 43 casi, quella con quattro cluster in 49 casi e quella con cinque cluster in 8 casi. I valori medi di silhouette sono risultati rispettivamente pari a 0,3559, 0,3597 e 0,3473.
+
+Questi risultati evidenziano una sostanziale vicinanza tra le configurazioni con tre e quattro cluster. È stata mantenuta la configurazione con tre segmenti per il risultato ottenuto sul dataset originale e per la maggiore semplicità di interpretazione e applicazione delle strategie commerciali.
+
+L'analisi costituisce una verifica di sensibilità dei risultati e non una validazione del modello su dati reali indipendenti.
 
 Tra i possibili sviluppi futuri rientrano l'utilizzo di dati reali anonimizzati, l'analisi delle singole prenotazioni e il confronto con altri algoritmi di clustering.

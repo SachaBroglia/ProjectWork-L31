@@ -5,6 +5,11 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from config import (
+    SEGMENTO_BASSA_ATTIVITA,
+    SEGMENTO_FREQUENTI,
+    SEGMENTO_SPESA_ELEVATA,
+)
 from utils import (
     ErroreValidazioneCSV,
     carica_clienti,
@@ -37,14 +42,14 @@ if "cliente_pronto" not in st.session_state:
 nomi_segmenti = dati_modello["nomi_segmenti"]
 
 strategie = {
-    "Clienti operativi frequenti": (
+    SEGMENTO_FREQUENTI: (
         "Valutare pacchetti di servizi ricorrenti, "
         "come pulizie e gestione degli appartamenti."
     ),
-    "Clienti a spesa media elevata": (
+    SEGMENTO_SPESA_ELEVATA: (
         "Proporre servizi premium o pacchetti personalizzati per strutture ricettive."
     ),
-    "Clienti a bassa attività recente": (
+    SEGMENTO_BASSA_ATTIVITA: (
         "Verificare se la riduzione delle richieste "
         "dipende dalla stagionalità turistica, "
         "prima di proporre offerte di riattivazione."

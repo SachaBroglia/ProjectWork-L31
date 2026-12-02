@@ -151,13 +151,13 @@ st.subheader("Distribuzione della clientela", anchor=False)
 
 st.write("Numero di clienti appartenenti ai segmenti individuati attraverso K-Means.")
 
-distribuzione = dati_filtrati.groupby("cluster").size().rename("Clienti")
+distribuzione = dati_filtrati.groupby("segmento").size().rename("Clienti")
 
 grafico_distribuzione = px.bar(
     distribuzione.reset_index(),
-    x="cluster",
+    x="segmento",
     y="Clienti",
-    labels={"cluster": "Cluster", "Clienti": "Numero di clienti"},
+    labels={"segmento": "Segmento", "Clienti": "Numero di clienti"},
 )
 
 grafico_distribuzione.update_xaxes(type="category")
