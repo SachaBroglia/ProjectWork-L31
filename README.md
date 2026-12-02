@@ -139,8 +139,6 @@ del progetto sono stati realizzati 19 test automatici con pytest.
 
 I test riguardano:
 
-I test riguardano:
-
 - Formattazione degli importi in euro (4 test).
 - Assegnazione dinamica dei nomi ai segmenti (1 test).
 - Gestione dei segmenti con 3, 4 e 5 cluster (3 test).

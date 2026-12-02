@@ -2,6 +2,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from config import DATA_RIFERIMENTO
 from utils import carica_clienti, formatta_euro
 
 # IstrApp Analytics - Pagina iniziale
@@ -54,5 +55,5 @@ st.divider()
 
 st.caption(
     "Project Work L-31 | Dati interamente sintetici "
-    "| Periodo di riferimento: 31 ottobre 2026"
+    f"| Periodo di riferimento: {DATA_RIFERIMENTO:%d/%m/%Y}"
 )
