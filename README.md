@@ -101,6 +101,40 @@ python -m streamlit run Home.py
 
 La dashboard viene aperta nel browser attraverso il server locale di Streamlit.
 
+## Test e qualità del codice
+
+Per verificare il corretto funzionamento delle principali funzioni
+del progetto sono stati realizzati 16 test automatici con pytest.
+
+I test riguardano:
+
+- Formattazione degli importi in euro (4 test).
+- Assegnazione dinamica dei nomi ai segmenti (1 test).
+- Gestione dei segmenti con 3, 4 e 5 cluster (3 test).
+- Lettura e validazione dei file CSV (8 test).
+
+Per installare le dipendenze di sviluppo:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Per eseguire i test:
+
+```bash
+python -m pytest tests/ -v
+```
+
+La formattazione e la qualità del codice vengono inoltre
+verificate attraverso Black e Ruff:
+
+```bash
+black --check .
+ruff check .
+```
+
+Tutti i 16 test automatici sono stati superati.
+
 ## Limiti dell'analisi
 
 Il prototipo utilizza dati simulati, pertanto i risultati non rappresentano comportamenti effettivamente osservati nel mercato turistico istriano.

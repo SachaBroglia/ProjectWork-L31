@@ -5,7 +5,12 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from utils import carica_clienti, formatta_euro
+from utils import (
+    ErroreValidazioneCSV,
+    carica_clienti,
+    formatta_euro,
+    leggi_cliente_csv,
+)
 
 # Percorsi dei dati e del modello
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -125,78 +130,23 @@ else:
 
     if file_csv is not None:
         try:
-            dati_csv = pd.read_csv(
-                file_csv,
-                sep=None,
-                engine="python",
-                encoding="utf-8-sig",
+            dati_csv, richieste, spesa, giorni = leggi_cliente_csv(file_csv)
+
+            st.success("File CSV caricato correttamente!")
+
+            st.dataframe(
+                dati_csv,
+                hide_index=True,
+                width="stretch",
             )
 
-            dati_csv.columns = dati_csv.columns.str.strip()
+            analizza = st.button(
+                "Analizza cliente CSV",
+                type="primary",
+            )
 
-            colonne = [
-                "richieste_ultimi_6_mesi",
-                "spesa_media_euro",
-                "giorni_ultima_richiesta",
-            ]
-
-            mancanti = [
-                colonna for colonna in colonne if colonna not in dati_csv.columns
-            ]
-
-            if mancanti:
-                st.error(
-                    "Il file non contiene tutte le colonne richieste: "
-                    + ", ".join(mancanti)
-                )
-
-            elif len(dati_csv) != 1:
-                st.error("Il file deve contenere esattamente un cliente.")
-
-            else:
-                record = dati_csv.iloc[0]
-
-                valore_richieste = float(
-                    str(record["richieste_ultimi_6_mesi"]).replace(",", ".")
-                )
-
-                valore_spesa = float(str(record["spesa_media_euro"]).replace(",", "."))
-
-                valore_giorni = float(
-                    str(record["giorni_ultima_richiesta"]).replace(",", ".")
-                )
-
-                valori_validi = (
-                    valore_richieste.is_integer()
-                    and valore_giorni.is_integer()
-                    and 1 <= valore_richieste <= 100
-                    and 1 <= valore_spesa <= 500
-                    and 0 <= valore_giorni <= 365
-                )
-
-                if not valori_validi:
-                    st.error(
-                        "I valori del cliente non sono validi. "
-                        "Controlla richieste, spesa e giorni."
-                    )
-
-                else:
-                    richieste = int(valore_richieste)
-                    spesa = valore_spesa
-                    giorni = int(valore_giorni)
-
-                    st.success("File CSV caricato correttamente!")
-
-                    st.dataframe(
-                        dati_csv,
-                        hide_index=True,
-                        width="stretch",
-                    )
-
-                    analizza = st.button(
-                        "Analizza cliente CSV",
-                        type="primary",
-                    )
+        except ErroreValidazioneCSV as errore:
+            st.error(str(errore))
 
         except (
             ValueError,
