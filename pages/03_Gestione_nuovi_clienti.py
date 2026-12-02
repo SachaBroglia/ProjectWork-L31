@@ -393,6 +393,6 @@ else:
 
 st.caption(
     "Il registro è temporaneo e non modifica "
-    "il database originale dei 437 clienti. "
+    f"il database originale dei {len(clienti)} clienti. "
     "Scarica il CSV per conservarne una copia."
 )

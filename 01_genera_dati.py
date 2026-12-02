@@ -6,14 +6,15 @@
 
 import csv
 import random
-from datetime import date, timedelta
+from datetime import timedelta
 from pathlib import Path
+
+from config import DATA_RIFERIMENTO
 
 # ------------------------------------------
 # 1. CONFIGURAZIONE GENERALE
 # ------------------------------------------
 
-DATA_RIFERIMENTO = date(2026, 10, 31)
 SEED = 2026
 
 # Distribuzione geografica dei clienti

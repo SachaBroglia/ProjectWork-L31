@@ -7,6 +7,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from config import DATA_RIFERIMENTO
 from utils import carica_clienti, formatta_euro, recupera_nomi_segmenti
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -29,7 +30,7 @@ st.subheader("Analisi e segmentazione della clientela", anchor=False)
 
 st.caption(
     "Piattaforma di servizi per strutture turistiche in Istria "
-    "| Dati sintetici aggiornati al 31/10/2026"
+    f"| Dati sintetici aggiornati al {DATA_RIFERIMENTO:%d/%m/%Y}"
 )
 
 st.divider()
@@ -56,7 +57,7 @@ periodo = st.sidebar.date_input(
     "Periodo di iscrizione",
     value=(prima_iscrizione, ultima_iscrizione),
     min_value=prima_iscrizione,
-    max_value=pd.Timestamp("2026-10-31").date(),
+    max_value=DATA_RIFERIMENTO,
     format="DD/MM/YYYY",
 )
 
@@ -288,7 +289,7 @@ st.write(
 )
 
 st.caption(
-    "La valutazione riguarda l'intero dataset di 437 clienti "
+    f"La valutazione riguarda l'intero dataset di {len(clienti)} clienti "
     "e non cambia quando vengono applicati i filtri della dashboard."
 )
 
@@ -335,7 +336,7 @@ colonne = [
 st.dataframe(riepilogo[colonne], hide_index=True, width="stretch")
 
 st.caption(
-    "I profili si riferiscono all'intero dataset di 437 clienti "
+    f"I profili si riferiscono all'intero dataset di {len(clienti)} clienti "
     "e non vengono modificati dai filtri della dashboard."
 )
 

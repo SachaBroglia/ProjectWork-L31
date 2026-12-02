@@ -12,6 +12,8 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
+from config import DATA_RIFERIMENTO
+
 # --------------------------------------------------
 # 1. CONFIGURAZIONE
 # --------------------------------------------------
@@ -248,7 +250,7 @@ def salva_risultati(df, profili, valutazioni, scaler, modello):
             "scaler": scaler,
             "variabili": VARIABILI,
             "nomi_segmenti": df.set_index("cluster")["segmento"].to_dict(),
-            "data_riferimento": "2026-10-31",
+            "data_riferimento": DATA_RIFERIMENTO.isoformat(),
         },
         CARTELLA_MODELLO / "modello_istraops.joblib",
     )
