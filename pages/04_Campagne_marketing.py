@@ -84,12 +84,12 @@ if segmento == "Clienti operativi frequenti":
 
     messaggio = (
         f"Buongiorno,\n\n"
-        f"vorremmo proporti una soluzione per organizzare "
-        f"con maggiore semplicità i servizi della tua struttura "
+        f"vorremmo proporLe una soluzione per organizzare "
+        f"con maggiore semplicità i servizi della Sua struttura "
         f"a {zona}.\n\n"
         f"Possiamo valutare insieme un pacchetto periodico "
-        f"dedicato a {servizio.lower()}, adattato alle tue esigenze.\n\n"
-        f"Se sei interessato, saremo felici di preparare "
+        f"dedicato a {servizio.lower()}, adattato alle Sue esigenze.\n\n"
+        f"Se è di Suo interesse, saremo felici di preparare "
         f"una proposta personalizzata.\n\n"
         f"Il team IstraOps"
     )
@@ -112,12 +112,12 @@ elif segmento == "Clienti a spesa media elevata":
         f"Buongiorno,\n\n"
         f"IstraOps sta sviluppando nuove soluzioni dedicate "
         f"alle strutture turistiche dell'Istria.\n\n"
-        f"Per la tua attività a {zona}, vorremmo proporti "
+        f"Per la Sua attività a {zona}, vorremmo proporLe "
         f"un servizio personalizzato che includa "
         f"{servizio.lower()} e ulteriori opzioni "
         f"di assistenza.\n\n"
         f"Possiamo preparare una proposta in base "
-        f"alle necessità della tua struttura.\n\n"
+        f"alle necessità della Sua struttura.\n\n"
         f"Il team IstraOps"
     )
 
@@ -139,13 +139,13 @@ elif segmento == "Clienti a bassa attività recente":
 
     messaggio = (
         f"Buongiorno,\n\n"
-        f"stai già organizzando la prossima stagione "
-        f"turistica della tua struttura a {zona}?\n\n"
-        f"Il team IstraOps può aiutarti nella gestione "
+        f"sta già organizzando la prossima stagione "
+        f"turistica della Sua struttura a {zona}?\n\n"
+        f"Il team IstraOps può aiutarLa nella gestione "
         f"dei servizi di {servizio.lower()}, "
-        f"con soluzioni adattabili al tuo calendario "
+        f"con soluzioni adattabili al Suo calendario "
         f"di apertura.\n\n"
-        f"Se desideri, possiamo preparare insieme "
+        f"Se lo desidera, possiamo preparare insieme "
         f"un piano per la prossima stagione.\n\n"
         f"Il team IstraOps"
     )
